@@ -51,7 +51,7 @@ jobs:
 
   images:
     if: ${{ !inputs.export_build_inputs }}
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 360
     env:
       UNIXNU_IPSW_JOBS: 16
@@ -64,6 +64,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: device
+          ref: v1.1.0
           submodules: recursive
 
       - name: Resolve refs and build target
